@@ -1,0 +1,47 @@
+# Ship the desktop runtime and ready-to-install browser archives.
+dist/*
+!dist/patcher.js
+!dist/preload.js
+!dist/renderer.js
+!dist/renderer.css
+!dist/extension-chrome.zip
+!dist/extension-firefox.zip
+node_modules
+worker/
+
+*.exe
+endcord_installer
+
+.idea
+.cursor/
+.claude/
+.DS_Store
+
+yarn.lock
+bun.lock
+package-lock.json
+
+*.log
+__pycache__/
+*.pyc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+
+src/userplugins
+
+ExtensionCache/
+/settings
+
+# Benchmark screenshots show the account that ran it; they stay local
+benchmark/*/screens/
+
+# Local workspace and packaging files
+/.aws/
+/.agents/
+/.codex/
+/node-v22/
+/badge_temp/

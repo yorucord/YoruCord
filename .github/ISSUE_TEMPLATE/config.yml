@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Endcord Discord server
+    url: https://discord.gg/MqbzQtDUMM
+    about: For plugin requests, support questions, and general help - join the Endcord server
+  - name: 🔌 Plugin Requests
+    url: https://discord.gg/MqbzQtDUMM
+    about: Want a new plugin? Request it on the Endcord server, not here
+  - name: ⬇️ Download the latest Endcord
+    url: https://endcord.com/download
+    about: Discord grey or not starting? Get the newest installer first and click Update
+  - name: 🖥️ Endcord Desktop app problems
+    url: https://github.com/yorucord/YoruCord/issues
+    about: The window, tray, taskbar, screen sharing, setup or updates of Endcord Desktop. Plugin bugs stay here

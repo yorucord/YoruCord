@@ -1,0 +1,879 @@
+/* Community stylesheet: its class names (BEM "--modifier") and rule order are kept as written. */
+/* stylelint-disable selector-class-pattern, no-duplicate-selectors, no-descending-specificity */
+
+
+.cp-account-selector-inline {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.cp-account-selector-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 8px 4px;
+    scrollbar-width: none;
+}
+
+.cp-account-selector-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.cp-account-mini-name {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 48px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.cp-account-header-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.1s;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+}
+
+.cp-account-header-item:hover {
+    background: rgb(255 255 255 / 5%);
+}
+
+.cp-account-header-item--selected {
+    background: rgb(158 52 61 / 15%);
+    border-color: var(--ec-cobalt);
+}
+
+.cp-account-header-item--selected .cp-account-mini-name {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Header */
+.cp-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+}
+
+.cp-header-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Account Selector in Header */
+.cp-account-selector-header {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 0;
+    width: 100%;
+    border-top: 1px solid rgb(255 255 255 / 6%);
+    scrollbar-width: none;
+
+    /* Firefox */
+}
+
+.cp-account-selector-header::-webkit-scrollbar {
+    display: none;
+
+    /* Chrome, Safari, Edge */
+}
+
+.cp-account-header-item {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.1s;
+    margin-right: 8px;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+}
+
+.cp-account-header-item:hover {
+    background: rgb(255 255 255 / 5%);
+}
+
+.cp-account-header-item--selected {
+    background: rgb(158 52 61 / 15%);
+    border-color: var(--ec-cobalt);
+}
+
+.cp-account-header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: block;
+}
+
+.cp-account-avatar-wrap {
+    position: relative;
+    width: 32px;
+    height: 32px;
+}
+
+.cp-account-active-dot {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    background: #23a559;
+    border: 2px solid var(--background-floating);
+    border-radius: 50%;
+}
+
+.cp-account-check {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 14px;
+    height: 14px;
+    background: var(--ec-cobalt);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    border: 2px solid var(--background-floating);
+}
+
+/* Content */
+.cp-content {
+    padding: 16px 28px 8px 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    /* Wider scrollbar with some room around it; Discord's thin one was hard to grab next to the fields */
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+.cp-content::-webkit-scrollbar {
+    width: 14px !important;
+}
+
+.cp-content::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.cp-content::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 3px solid transparent !important;
+    border-radius: 7px !important;
+    background-clip: padding-box !important;
+    background-color: rgb(255 255 255 / 22%) !important;
+}
+
+.cp-content::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 38%) !important;
+}
+
+/* Divider */
+.cp-divider {
+    height: 1px;
+    background: rgb(255 255 255 / 6%);
+    margin: 10px 0;
+}
+
+/* Fields */
+.cp-field {
+    margin-bottom: 14px;
+}
+
+.cp-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: rgb(255 255 255 / 45%);
+    margin-bottom: 6px;
+}
+
+.cp-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1.5px solid rgb(255 255 255 / 8%);
+    background: rgb(0 0 0 / 20%);
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.cp-input:focus {
+    border-color: rgb(255 255 255 / 22%);
+}
+
+.cp-input::placeholder {
+    color: rgb(255 255 255 / 25%);
+}
+
+/* Date input: white text on the dark field */
+.cp-input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Image upload */
+.cp-image-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cp-file-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1.5px solid rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 6%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.cp-file-btn:hover {
+    background: rgb(255 255 255 / 10%);
+    border-color: rgb(255 255 255 / 20%);
+}
+
+.cp-preview-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgb(255 255 255 / 10%);
+    flex-shrink: 0;
+}
+
+.cp-clear-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: rgb(255 255 255 / 35%);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: color 0.1s;
+}
+
+.cp-clear-btn:hover {
+    color: rgb(255 255 255 / 80%);
+}
+
+/* Toggle */
+.cp-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 3%);
+    border: 1.5px solid rgb(255 255 255 / 6%);
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.1s;
+    user-select: none;
+}
+
+.cp-toggle-row:hover {
+    background: rgb(255 255 255 / 6%);
+}
+
+.cp-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cp-toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.cp-toggle-sub {
+    font-size: 12px;
+    color: rgb(255 255 255 / 40%);
+}
+
+/* Toggle pill */
+.cp-toggle {
+    width: 40px;
+    height: 22px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 15%);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+/* On is blue, like Endcord's own switches */
+.cp-toggle--on {
+    background: var(--ec-cobalt);
+}
+
+.cp-toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+}
+
+.cp-toggle--on .cp-toggle-thumb {
+    transform: translateX(18px);
+}
+
+/* Colors */
+.cp-color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cp-color-swatch {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+    border-radius: 6px;
+    border: 1.5px solid rgb(255 255 255 / 10%);
+    background: rgb(0 0 0 / 20%);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cp-color-input {
+    flex: 1;
+    width: auto;
+}
+
+/* Badges */
+.cp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cp-badge {
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 5%);
+    color: rgb(255 255 255 / 70%);
+    transition:
+        background-color var(--ec-motion-fast) ease,
+        border-color var(--ec-motion-fast) ease,
+        color var(--ec-motion-fast) ease,
+        transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.cp-badge:hover {
+    border-color: rgb(255 255 255 / 25%);
+    color: #fff;
+}
+
+.cp-badge--on {
+    background: rgb(158 52 61 / 20%);
+    border-color: var(--ec-cobalt);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Profile effects (from the Discord shop) */
+.cp-effects {
+    flex-shrink: 0;
+
+    /* contain keeps the scrolling grid's layout and paint to itself */
+    contain: content;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 20%) transparent;
+}
+
+.cp-badge.cp-effect {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 86px;
+    padding: 2px;
+    border-radius: 8px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.cp-effect img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cp-effect span {
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Profile frames are previewed by a single layer */
+.cp-frame-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Display name styles, each drawn the way Discord shows it */
+.cp-name-preview {
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgb(0 0 0 / 25%);
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.cp-badge.cp-name-option {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+/* Nameplates are wide, like the member list rows they sit behind */
+.cp-badge.cp-nameplate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 44px;
+    padding: 2px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cp-nameplate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cp-nameplate span {
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Hint */
+.cp-hint {
+    font-size: 11px;
+    color: rgb(255 255 255 / 30%);
+    margin-top: 6px;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+/* Footer */
+.cp-footer {
+    display: flex !important;
+    gap: 8px !important;
+    justify-content: flex-end !important;
+    padding: 14px 20px !important;
+}
+
+.cp-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s;
+    color: #fff;
+}
+
+.cp-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cp-btn-ghost {
+    background: rgb(255 255 255 / 8%);
+}
+
+.cp-btn-ghost:hover:not(:disabled) {
+    background: rgb(255 255 255 / 13%);
+}
+
+.cp-btn-danger {
+    background: rgb(237 66 69 / 15%);
+    color: var(--status-danger);
+    border: 1.5px solid rgb(237 66 69 / 30%);
+}
+
+.cp-btn-danger:hover:not(:disabled) {
+    background: rgb(237 66 69 / 25%);
+}
+
+.cp-btn-primary {
+    background: var(--ec-cobalt);
+}
+
+.cp-btn-primary:hover:not(:disabled) {
+    background: var(--ec-cobalt-hi);
+}
+
+/* Presets */
+.cp-presets-wrapper {
+    padding: 0 20px;
+    border-bottom: 1px solid rgb(255 255 255 / 6%);
+}
+
+.cp-presets-bar {
+    padding: 8px 0;
+}
+
+.cp-presets-bar--empty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgb(255 255 255 / 30%);
+    font-size: 12px;
+}
+
+.cp-presets-hint {
+    flex: 1;
+    font-size: 12px;
+    color: rgb(255 255 255 / 30%);
+}
+
+.cp-presets-scroll {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+}
+
+.cp-presets-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.cp-preset-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
+    border-radius: 99px;
+    border: 1.5px solid rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 5%);
+    color: rgb(255 255 255 / 75%);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    user-select: none;
+}
+
+.cp-preset-chip:hover {
+    background: rgb(158 52 61 / 18%);
+    border-color: var(--ec-cobalt);
+    color: #fff;
+}
+
+.cp-preset-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cp-preset-del {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: rgb(255 255 255 / 30%);
+    cursor: pointer;
+    padding: 0;
+    margin-left: 2px;
+    line-height: 0;
+    border-radius: 3px;
+    transition: color 0.1s;
+}
+
+.cp-preset-del:hover {
+    color: var(--status-danger);
+}
+
+.cp-preset-add {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1.5px dashed rgb(255 255 255 / 15%);
+    background: transparent;
+    color: rgb(255 255 255 / 40%);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.cp-preset-add:hover {
+    border-color: rgb(158 52 61 / 60%);
+    color: var(--ec-cobalt);
+    background: rgb(158 52 61 / 8%);
+}
+
+.cp-preset-naming {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.cp-preset-name-input {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    height: 28px;
+    width: 140px !important;
+    border-radius: 99px !important;
+}
+
+.cp-preset-confirm {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    height: 28px;
+    border-radius: 99px !important;
+}
+
+/* Gifting badge display fixes */
+img[src*="gift_patron"],
+img[src*="gift_champion"],
+img[src*="gift_luminary"],
+img[src*="gift_icon"],
+img[src*="gift_hero"],
+img[src*="gift_legendary"],
+img[src*="tI4GCxR"],
+img[src*="Jynm4dV"],
+img[src*="3GRyXIR"],
+img[src*="chM1tvZ"],
+img[src*="7bJJJWl"],
+img[src*="gQg96nV"] {
+    background: transparent !important;
+    mix-blend-mode: screen !important;
+}
+
+img[src*="gift_luminary"],
+img[src*="3GRyXIR"] {
+    transform: scale(1.18) !important;
+    transform-origin: center center !important;
+}
+
+/* Decorations, as square tiles */
+.cp-badge.cp-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 3px;
+    border-radius: 6px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.cp-decoration img {
+    display: block;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+/*
+ * Shelves and tiles scrolled out of view skip layout and paint. The first child is the None button, which has no
+ * fixed size
+ */
+.cp-effects {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+}
+
+.cp-effects > .cp-badge:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 52px;
+}
+
+/* Motion: same timing as the settings and Control Center (endcordUi.css), so reduced motion applies here too */
+
+/* Staggered entrance, top first */
+:where(.cp-content > *) {
+    animation: cp-rise calc(var(--ec-motion-base) * 1.3) var(--ec-ease-out) backwards;
+}
+
+:where(.cp-content > :nth-child(2)) { animation-delay: calc(var(--ec-motion-base) * 0.06); }
+:where(.cp-content > :nth-child(3)) { animation-delay: calc(var(--ec-motion-base) * 0.12); }
+:where(.cp-content > :nth-child(4)) { animation-delay: calc(var(--ec-motion-base) * 0.18); }
+:where(.cp-content > :nth-child(5)) { animation-delay: calc(var(--ec-motion-base) * 0.24); }
+:where(.cp-content > :nth-child(6)) { animation-delay: calc(var(--ec-motion-base) * 0.3); }
+:where(.cp-content > :nth-child(n + 7)) { animation-delay: calc(var(--ec-motion-base) * 0.36); }
+
+@keyframes cp-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* Options lift on hover, sink when pressed, and the selected one pops */
+.cp-badge:hover {
+    transform: translateY(-1px);
+}
+
+.cp-badge:active {
+    transform: scale(0.93);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.cp-badge--on {
+    animation: cp-pick var(--ec-motion-slow) var(--ec-ease-out);
+}
+
+@keyframes cp-pick {
+    40% {
+        transform: scale(1.08);
+    }
+}
+
+.cp-effects .cp-badge img {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.cp-effects .cp-badge:hover img {
+    transform: scale(1.08);
+}
+
+/* Toggle knob springs across, and stretches toward its target while pressed */
+.cp-toggle {
+    transition: background-color var(--ec-motion-base) var(--ec-ease-out);
+}
+
+.cp-toggle-thumb {
+    transition: transform calc(var(--ec-motion-base) * 1.4) var(--ec-ease-spring);
+}
+
+.cp-toggle-row:active .cp-toggle-thumb {
+    transform: translateX(2px) scaleX(1.25);
+}
+
+.cp-toggle-row:active .cp-toggle--on .cp-toggle-thumb {
+    transform: translateX(16px) scaleX(1.25);
+}
+
+.cp-toggle-row {
+    transition: background-color var(--ec-motion-fast) ease;
+}
+
+.cp-toggle-row:active {
+    background: rgb(255 255 255 / 8%);
+}
+
+/* Accent border on focused fields */
+.cp-input {
+    transition: border-color var(--ec-motion-base) ease, background-color var(--ec-motion-base) ease;
+}
+
+.cp-input:focus {
+    border-color: rgb(156 203 255 / 55%);
+    background: rgb(0 0 0 / 28%);
+}
+
+/* Press effect on buttons */
+.cp-btn,
+.cp-file-btn,
+.cp-preset-chip,
+.cp-preset-add {
+    transition:
+        background-color var(--ec-motion-fast) ease,
+        border-color var(--ec-motion-fast) ease,
+        color var(--ec-motion-fast) ease,
+        opacity var(--ec-motion-fast) ease,
+        transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.cp-btn:active:not(:disabled),
+.cp-file-btn:active,
+.cp-preset-add:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.cp-preset-chip:hover {
+    transform: translateY(-1px);
+}
+
+.cp-preset-chip:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/* Newly saved presets pop in */
+.cp-preset-chip {
+    animation: cp-pop-in var(--ec-motion-slow) var(--ec-ease-spring) backwards;
+}
+
+@keyframes cp-pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+}
+
+/* Clear buttons rotate their cross 90° on hover */
+.cp-clear-btn svg {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.cp-clear-btn:hover svg {
+    transform: rotate(90deg);
+}

@@ -1,0 +1,179 @@
+.vc-donate-button {
+    overflow: visible !important;
+}
+
+.vc-donate-button .vc-heart-icon {
+    transition: transform 0.3s;
+    margin-right: 0.5em;
+}
+
+.vc-donate-button:hover .vc-heart-icon {
+    transform: scale(1.1);
+    z-index: 10;
+    position: relative;
+}
+
+/* Endcord cards: the installer's night-blue palette, with one accent colour per card */
+.ec-card-root {
+    --ec-card-accent: #e5a1a5;
+
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    border: 1px solid rgb(229 161 165 / 16%);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 1px 1px, rgb(229 161 165 / 7%) 1px, transparent 0) 0 0 / 14px 14px,
+        linear-gradient(135deg, #322124 0%, #291b1e 45%, #211619 100%);
+    color: #f3f6fb;
+}
+
+/* thin accent line along the top edge */
+.ec-card-root::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ec-card-accent), transparent 70%);
+    opacity: 0.85;
+}
+
+.ec-card-accent-bamboo {
+    --ec-card-accent: #74d49a;
+}
+
+.ec-card-accent-honey {
+    --ec-card-accent: #f2c14e;
+}
+
+.ec-card-body {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ec-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ec-card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #f3f6fb;
+}
+
+.ec-card-subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ec-card-accent);
+}
+
+.ec-card-description {
+    margin: 10px 0 0;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #b3bfd4;
+    white-space: pre-line;
+}
+
+.ec-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.ec-card-art {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border: 1px solid rgb(229 161 165 / 12%);
+    border-radius: 16px;
+    background: #211619;
+}
+
+.ec-card-heart {
+    display: block;
+    cursor: pointer;
+    transition: transform var(--ec-motion-fast) var(--ec-ease-out);
+}
+
+.ec-card-heart:hover {
+    transform: scale(1.08);
+}
+
+.ec-card-heart:active {
+    transform: scale(0.94);
+}
+
+.ec-card-pixel-art {
+    display: block;
+    image-rendering: pixelated;
+}
+
+.ec-card-art .ec-card-pixel-art {
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 35%));
+}
+
+/* Buttons inside the card follow the card, not Discord's theme */
+.ec-card-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ec-card-button:active {
+    transform: translateY(1px);
+}
+
+.ec-card-button:focus-visible {
+    outline: 2px solid var(--ec-card-accent);
+    outline-offset: 2px;
+}
+
+.ec-card-button-primary {
+    background: #9e343d;
+    color: #fff;
+}
+
+.ec-card-button-primary:hover {
+    background: #b4444d;
+}
+
+.ec-card-button-secondary {
+    border-color: rgb(229 161 165 / 22%);
+    background: transparent;
+    color: #dbe6f7;
+}
+
+.ec-card-button-secondary:hover {
+    border-color: rgb(229 161 165 / 45%);
+    background: rgb(229 161 165 / 6%);
+}
+
+.ec-card-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec-card-button {
+        transition: none;
+    }
+}

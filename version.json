@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0-beta",
+  "hash": "3a44fe1",
+  "updatedAt": 1795625865185,
+  "date": "2026-11-25T16:57:45.185Z",
+  "downloadUrl": "https://github.com/yorucord/YoruCord/releases",
+  "bundle": "https://github.com/yorucord/YoruCord/releases/latest/download/EndcordFiles.tar.gz",
+  "assets": [
+    {
+      "name": "patcher.js",
+      "url": "https://raw.githubusercontent.com/yorucord/YoruCord/main/dist/patcher.js",
+      "sha256": "db34c51a3301bb5763581fe33febdfaf37c5c3eb0aa7a230ed005a3a4ce211f9"
+    },
+    {
+      "name": "preload.js",
+      "url": "https://raw.githubusercontent.com/yorucord/YoruCord/main/dist/preload.js",
+      "sha256": "65ba3a126782818dd8808feed2aa3ef63c36d49eb30d019b6d8e404b3bb996c3"
+    },
+    {
+      "name": "renderer.js",
+      "url": "https://raw.githubusercontent.com/yorucord/YoruCord/main/dist/renderer.js",
+      "sha256": "eccc65ae82d642315dc04d8b7a9e230669e13ecf4961766a62cda799cb1d87be"
+    },
+    {
+      "name": "renderer.css",
+      "url": "https://raw.githubusercontent.com/yorucord/YoruCord/main/dist/renderer.css",
+      "sha256": "9e556e9dfafac8e398605320db45578ef16bcd8e6e040a575e0c5d692fa6dabf"
+    }
+  ]
+}

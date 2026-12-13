@@ -1,0 +1,665 @@
+.vc-toolbox-btn,
+.vc-toolbox-icon {
+    -webkit-app-region: no-drag;
+}
+
+.vc-toolbox-icon {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.vc-toolbox-btn:hover .vc-toolbox-icon {
+    transform: translateY(-1px);
+}
+
+.vc-toolbox-btn:active .vc-toolbox-icon {
+    transform: scale(0.84);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/*
+ * Night-blue panel. Corners come from --ec-radius and --ec-pc, so pixel style gives it the installer's stepped
+ * corners. The shadow is on the root because the pixel corner clip-path would cut it off
+ */
+.ec-control-root {
+    width: 320px;
+    filter: drop-shadow(0 12px 24px rgb(2 6 16 / 55%));
+    font-size: 14px;
+    animation: ec-control-open var(--ec-motion-slow) var(--ec-ease-out);
+    transform-origin: top right;
+}
+
+/* Scales out of the button that opened it, and back into it on close */
+.ec-control-closing {
+    animation: ec-control-close var(--ec-motion-fast) ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes ec-control-open {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.94);
+    }
+}
+
+@keyframes ec-control-close {
+    to {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.96);
+    }
+}
+
+/* Then the sections stagger in, top first */
+.ec-control-content > * {
+    animation: ec-control-piece var(--ec-motion-slow) var(--ec-ease-out) backwards;
+}
+
+.ec-control-content > :nth-child(2) { animation-delay: calc(var(--ec-motion-base) * 0.1); }
+.ec-control-content > :nth-child(3) { animation-delay: calc(var(--ec-motion-base) * 0.2); }
+.ec-control-content > :nth-child(4) { animation-delay: calc(var(--ec-motion-base) * 0.3); }
+.ec-control-content > :nth-child(5) { animation-delay: calc(var(--ec-motion-base) * 0.4); }
+.ec-control-content > :nth-child(n + 6) { animation-delay: calc(var(--ec-motion-base) * 0.5); }
+
+@keyframes ec-control-piece {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+.ec-control-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 64px);
+    border-radius: var(--ec-radius-lg);
+    background: var(--ec-line);
+    clip-path: var(--ec-pc4);
+}
+
+.ec-control-panel::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: max(0px, var(--ec-radius-lg) - 1px);
+    background: var(--ec-night);
+    clip-path: var(--ec-pc4);
+}
+
+/* Pixel style: the installer's dot grid behind the logo */
+[data-ec-pixel] .ec-control-panel::after {
+    content: "";
+    position: absolute;
+    inset: 1px 1px auto;
+    z-index: -1;
+    height: 140px;
+    background-image: var(--ec-dots);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 80%);
+}
+
+.ec-control-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 12px 12px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.ec-control-root button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ec-control-root :is(button, label):focus-visible {
+    outline: 2px solid var(--ec-ice);
+    outline-offset: -2px;
+}
+
+/* ---- Header ---- */
+
+.ec-control-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 2px;
+}
+
+.ec-control-sparks {
+    position: absolute;
+    top: 4px;
+    right: 40px;
+    opacity: 0.5;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, #000 60%);
+}
+
+.ec-control-root .ec-control-boop {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.ec-control-boop .ec-mark-tile,
+.ec-control-boop .ec-mark-tile svg {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-boop:hover .ec-mark-tile svg {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.ec-control-boop:active .ec-mark-tile {
+    transform: scale(0.86);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/* Pixel style: two z's floating up from the sleeping panda */
+[data-ec-pixel] .ec-control-snore {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    width: 8px;
+    height: 8px;
+    background:
+        linear-gradient(var(--ec-ice), var(--ec-ice)) 0 0 / 6px 2px no-repeat,
+        linear-gradient(var(--ec-ice), var(--ec-ice)) 4px 2px / 2px 2px no-repeat,
+        linear-gradient(var(--ec-ice), var(--ec-ice)) 2px 4px / 2px 2px no-repeat,
+        linear-gradient(var(--ec-ice), var(--ec-ice)) 0 6px / 6px 2px no-repeat;
+    pointer-events: none;
+    animation: ec-control-snore 3.2s steps(8) infinite;
+}
+
+@keyframes ec-control-snore {
+    0% {
+        opacity: 0;
+        transform: translate(-4px, 6px) scale(0.5);
+    }
+
+    30%,
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(2px, -6px);
+    }
+}
+
+.ec-control-heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+}
+
+.ec-control-root .ec-control-version {
+    color: var(--ec-mist);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    transition: color var(--ec-motion-fast) ease;
+}
+
+.ec-control-root .ec-control-version:hover {
+    color: var(--ec-ice);
+}
+
+.ec-control-root .ec-control-icon-button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--ec-radius);
+    color: var(--ec-mist);
+    clip-path: var(--ec-pc);
+    transition: var(--ec-motion-fast) ease;
+    transition-property: background-color, color;
+}
+
+.ec-control-root .ec-control-icon-button:hover {
+    background: var(--ec-panel-hi);
+    color: var(--ec-ice);
+}
+
+/* Cog rotates by one tooth on hover */
+.ec-control-cog {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-icon-button:hover .ec-control-cog {
+    transform: rotate(60deg);
+}
+
+.ec-control-icon-button:active .ec-control-cog {
+    transform: rotate(60deg) scale(0.86);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-root .ec-control-update {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px 9px 12px;
+    border-radius: var(--ec-radius);
+    background: var(--ec-cobalt);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    clip-path: var(--ec-pc);
+    transition: background-color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-root .ec-control-update:hover {
+    background: var(--ec-cobalt-hi);
+}
+
+.ec-control-root .ec-control-update:active {
+    transform: scale(0.97);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/* ---- Lists ---- */
+
+.ec-control-group {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--ec-radius);
+    background: var(--ec-panel);
+    clip-path: var(--ec-pc);
+}
+
+/* Shared hover highlight, moved between rows by ControlCenter.tsx */
+.ec-control-glide {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    left: 4px;
+    z-index: -1;
+    border-radius: max(0px, var(--ec-radius) - 3px);
+    background: rgb(229 161 165 / 7%);
+    opacity: 0;
+    pointer-events: none;
+    clip-path: var(--ec-pc);
+    transition:
+        transform var(--ec-motion-base) var(--ec-ease-out),
+        height var(--ec-motion-base) var(--ec-ease-out),
+        opacity var(--ec-motion-base) ease,
+        background-color var(--ec-motion-fast) ease;
+}
+
+.ec-control-glide-shown {
+    opacity: 1;
+}
+
+.ec-control-group:active .ec-control-glide {
+    background: rgb(229 161 165 / 12%);
+}
+
+.ec-control-switch-row,
+.ec-control-root .ec-control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 4px 8px 4px 6px;
+    border-radius: max(0px, var(--ec-radius) - 3px);
+    clip-path: var(--ec-pc);
+    cursor: pointer;
+}
+
+.ec-control-row-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: max(0px, var(--ec-radius) - 2px);
+    background: var(--ec-panel-hi);
+    color: var(--ec-mist);
+    clip-path: var(--ec-pc);
+    transition:
+        background-color var(--ec-motion-base) var(--ec-ease-out),
+        color var(--ec-motion-base) var(--ec-ease-out),
+        transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-on .ec-control-row-tile {
+    background: var(--ec-cobalt);
+    color: #fff;
+}
+
+.ec-control-tile-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Icon hops and spins once when the row is switched on */
+.ec-control-touched.ec-control-on .ec-control-tile-icon {
+    animation: ec-control-hop var(--ec-motion-slow) var(--ec-ease-out);
+}
+
+@keyframes ec-control-hop {
+    35% {
+        transform: translateY(-3px) scale(1.18) rotate(-10deg);
+    }
+}
+
+/* Discord's chevron points down; rotate it to point right */
+.ec-control-chevron {
+    transform: rotate(-90deg);
+}
+
+.ec-control-update .ec-control-chevron {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-update:hover .ec-control-chevron {
+    transform: translateX(3px) rotate(-90deg);
+}
+
+.ec-control-row-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    color: var(--ec-mist);
+    transition: color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-root .ec-control-row:hover .ec-control-row-icon {
+    color: var(--ec-ice);
+}
+
+/* Press effect on the row's icon */
+.ec-control-switch-row:active .ec-control-row-tile,
+.ec-control-root .ec-control-row:active .ec-control-row-icon {
+    transform: scale(0.86);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-row-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ec-paper);
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ec-control-switch-row .vc-switch-container {
+    flex-shrink: 0;
+}
+
+.ec-control-row-detail {
+    flex-shrink: 0;
+    color: var(--ec-mist);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ec-control-row-warning {
+    color: var(--ec-honey);
+}
+
+.ec-control-row-chevron {
+    flex-shrink: 0;
+    color: var(--ec-mist);
+    opacity: 0.7;
+    transition: var(--ec-motion-fast) var(--ec-ease-out);
+    transition-property: opacity, transform;
+}
+
+.ec-control-root .ec-control-row:hover .ec-control-row-chevron {
+    opacity: 1;
+    transform: translateX(2px) rotate(-90deg);
+}
+
+/* ---- Look ---- */
+
+.ec-control-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ec-control-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline-start: 2px;
+}
+
+.ec-control-label {
+    color: var(--ec-mist);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ec-control-looks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.ec-control-root .ec-control-look {
+    display: block;
+    min-width: 0;
+    padding: 2px;
+    border-radius: var(--ec-radius);
+    background: var(--ec-line);
+    clip-path: var(--ec-pc);
+    transition: background-color var(--ec-motion-base) var(--ec-ease-out), transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-look .ec-look-window {
+    border-radius: max(0px, var(--ec-radius) - 2px);
+    clip-path: var(--ec-pc);
+}
+
+.ec-control-root .ec-control-look:hover {
+    background: var(--ec-line-strong);
+    transform: translateY(-2px);
+}
+
+.ec-control-root .ec-control-look:active {
+    transform: scale(0.9);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-root .ec-control-selected,
+.ec-control-root .ec-control-selected:hover {
+    background: var(--ec-ice);
+}
+
+/* Newly picked theme pops */
+.ec-control-root .ec-control-picked .ec-control-selected {
+    animation: ec-control-pick var(--ec-motion-slow) var(--ec-ease-out);
+}
+
+@keyframes ec-control-pick {
+    40% {
+        transform: scale(1.12);
+    }
+}
+
+/* ---- Profiles ---- */
+
+.ec-control-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ec-control-root .ec-control-profile {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ec-panel-hi);
+    box-shadow: inset 0 0 0 1px var(--ec-line);
+    color: var(--ec-paper);
+    font-size: 13px;
+    font-weight: 600;
+    clip-path: var(--ec-pc);
+    transition: background-color var(--ec-motion-fast) ease, box-shadow var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+[data-ec-pixel] .ec-control-root .ec-control-profile {
+    border-radius: 0;
+}
+
+.ec-control-root .ec-control-profile:hover {
+    box-shadow: inset 0 0 0 1px var(--ec-line-strong);
+}
+
+.ec-control-root .ec-control-profile:active:not(:disabled) {
+    transform: scale(0.94);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-root .ec-control-profile-on,
+.ec-control-root .ec-control-profile-on:hover {
+    background: color-mix(in srgb, var(--ec-bamboo) 16%, var(--ec-panel));
+    box-shadow: inset 0 0 0 1px var(--ec-bamboo);
+}
+
+/* ---- Memory ---- */
+
+.ec-control-memory {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 4px 4px 4px 12px;
+    overflow: hidden;
+    border-radius: var(--ec-radius);
+    background: var(--ec-panel);
+    clip-path: var(--ec-pc);
+}
+
+/* Progress bar along the bottom while freeing memory, then the number counts down */
+.ec-control-busy::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    height: 2px;
+    background: var(--ec-ice);
+    animation: ec-control-sweep calc(var(--ec-motion-slow) * 2.2) ease-in-out infinite;
+}
+
+[data-ec-pixel] .ec-control-busy::after {
+    height: 3px;
+    animation-timing-function: steps(10);
+}
+
+@keyframes ec-control-sweep {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(340%);
+    }
+}
+
+.ec-control-memory-value {
+    color: var(--ec-paper);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.ec-control-memory-result {
+    color: var(--ec-bamboo);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    animation: ec-control-pop-in var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+@keyframes ec-control-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(0.6);
+    }
+}
+
+.ec-control-root .ec-control-text-button {
+    flex-shrink: 0;
+    padding: 6px 8px;
+    border-radius: max(0px, var(--ec-radius) - 2px);
+    color: var(--ec-ice);
+    font-size: 13px;
+    font-weight: 600;
+    clip-path: var(--ec-pc);
+    transition: background-color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-root .ec-control-footer .ec-control-text-button {
+    color: var(--ec-mist);
+    font-weight: 500;
+}
+
+.ec-control-root .ec-control-text-button:disabled {
+    color: var(--ec-mist);
+    cursor: default;
+}
+
+.ec-control-root .ec-control-text-button:hover:not(:disabled) {
+    background: rgb(229 161 165 / 10%);
+}
+
+.ec-control-root .ec-control-text-button:active:not(:disabled) {
+    transform: scale(0.94);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/* ---- Footer ---- */
+
+.ec-control-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-top: 1px solid var(--ec-line);
+    animation: ec-control-piece var(--ec-motion-slow) var(--ec-ease-out) calc(var(--ec-motion-base) * 0.6) backwards;
+}
+
+.ec-control-root .ec-control-footer .ec-control-text-button:hover {
+    color: var(--ec-paper);
+}
+
+.ec-control-night {
+    overflow: hidden;
+    color: var(--ec-mist);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

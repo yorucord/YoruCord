@@ -1,0 +1,51 @@
+{
+    "manifest_version": 2,
+    "minimum_chrome_version": "91",
+
+    "name": "YoruCord Web",
+    "description": "YoruCord for Discord in your browser: plugins, themes and a settings panel right inside Discord.",
+    "author": "Hans",
+    "homepage_url": "https://github.com/yorucord/YoruCord",
+    "icons": {
+        "128": "icon.png"
+    },
+
+    "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "https://discord.com/*",
+        "https://ptb.discord.com/*",
+        "https://canary.discord.com/*",
+        "https://raw.githubusercontent.com/*"
+    ],
+
+    "content_scripts": [
+        {
+            "run_at": "document_start",
+            "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
+            "js": ["content.js"],
+            "all_frames": true,
+            "world": "ISOLATED"
+        },
+        {
+            "run_at": "document_start",
+            "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
+            "js": ["dist/Endcord.js"],
+            "all_frames": true,
+            "world": "MAIN"
+        }
+    ],
+
+    "background": {
+        "scripts": ["background.js"]
+    },
+
+    "web_accessible_resources": ["dist/Endcord.js", "dist/Endcord.css"],
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "endcord-web@endcord.com",
+            "strict_min_version": "128.0"
+        }
+    }
+}

@@ -1,0 +1,42 @@
+/*
+ * Endcord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { BRAND_PALETTE, LOGO_ROWS } from "@utils/yoruBrand";
+// Endcord's two badges are pixel art on a 22 grid, the size of a badge, so every pixel lands on a screen pixel in the
+// badge row, and are kept as squares so they stay sharp on the badge page too
+const SIZE = 22;
+
+function pixelArt(rows: string[], palette: Record<string, string>) {
+    const left = (SIZE - rows[0].length) / 2;
+    const top = Math.floor((SIZE - rows.length) / 2);
+    const pixels = rows.flatMap((row, y) => [...row].map((cell, x) => palette[cell] ? `<rect x="${left + x}" y="${top + y}" width="1" height="1" fill="${palette[cell]}"/>` : ""));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" shape-rendering="crispEdges">${pixels.join("")}</svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+export const DEVELOPER_ICON = pixelArt(LOGO_ROWS, BRAND_PALETTE);
+// Contributor badge: a bamboo stalk, 18x18, in Endcord's bamboo green with a lighter edge and darker rings at the
+// joints
+export const CONTRIBUTOR_ICON = pixelArt([
+    "......OOOOOO....OO",
+    "......OHFFFO...OLO",
+    "......OHFFFO..OLLO",
+    "......OHFFFO.OLLO.",
+    "......OHFFFOOLLO..",
+    ".....ONNNNNNOLO...",
+    "......OHFFFO.O....",
+    "OO....OHFFFO......",
+    "OLO...OHFFFO......",
+    "OLLO..OHFFFO......",
+    ".OLLO.OHFFFO......",
+    "..OLLONNNNNNO.....",
+    "...OO.OHFFFO......",
+    "......OHFFFO......",
+    "......OHFFFO......",
+    "......OHFFFO......",
+    "......OHFFFO......",
+    "......OOOOOO......"
+], { O: "#1f5c3f", H: "#c6f6d8", F: "#74d49a", N: "#3f9e6c", L: "#5cc489" });

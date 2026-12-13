@@ -1,0 +1,208 @@
+#ec-tdl-player {
+    padding: 12px;
+    background: var(--background-base-low);
+    margin: 0;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+
+    --ec-tdl-slider-gradient: linear-gradient(to right, #f03 80%, #ff2791 100%);
+    --ec-tdl-slider-grabber: #f03;
+
+    /* so custom themes can easily change it */
+    --ec-tdl-red-90: color-mix(in hsl, var(--ec-tdl-slider-grabber), transparent 90%);
+    --ec-tdl-red-80: color-mix(in hsl, var(--ec-tdl-slider-grabber), transparent 80%);
+}
+
+.ec-tdl-song-info-prefix {
+    display: none;
+}
+
+.ec-tdl-artist,
+.ec-tdl-album {
+    color: var(--text-strong);
+}
+
+.ec-tdl-secondary-song-info {
+    font-size: 12px;
+}
+
+#ec-tdl-progress-bar {
+    position: relative;
+    color: var(--text-default);
+    width: 100%;
+    margin: 0.5em 0;
+    margin-bottom: 5px;
+}
+
+#ec-tdl-progress-bar > [class*="slider"] {
+    flex-grow: 1;
+    width: 100%;
+    padding: 0 !important;
+}
+
+#ec-tdl-progress-bar > [class*="slider"] [class*="bar"] {
+    height: 3px !important;
+    top: calc(12px - 4px / 2 + var(--bar-offset));
+}
+
+#ec-tdl-progress-bar > [class*="slider"] [class*="barFill"] {
+    background-image: var(--ec-tdl-slider-gradient);
+}
+
+#ec-tdl-progress-bar > [class*="slider"]:hover [class*="barFill"] {
+    background-image: var(--ec-tdl-slider-gradient);
+}
+
+#ec-tdl-progress-bar > [class*="slider"] [class*="grabber"] {
+    background-color: var(--ec-tdl-slider-grabber);
+    width: 12px !important;
+    height: 12px !important;
+    margin-top: calc(13px/-2 + var(--bar-offset)/2);
+    margin-left: -0.5px;
+    border: unset;
+    color: var(--interactive-icon-default);
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+#ec-tdl-progress-bar:hover > [class*="slider"] [class*="grabber"] {
+    opacity: 1;
+}
+
+.ec-tdl-progress-time {
+    margin-top: 8px;
+    font-family: var(--font-code);
+    font-size: 12px;
+    top: 10px;
+    position: absolute;
+}
+
+.ec-tdl-button-row {
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.ec-tdl-button {
+    margin: 0 2px;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--interactive-icon-default);
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.ec-tdl-button:hover {
+    color: var(--interactive-icon-hover);
+    background-color: var(--background-mod-strong);
+}
+
+.ec-tdl-button svg {
+    height: 24px;
+    width: 24px;
+}
+
+[class*="shuffle"] > svg,
+[class*="repeat"] > svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ec-tdl-button svg path {
+    width: 100%;
+    height: 100%;
+}
+
+
+.ec-tdl-repeat-context,
+.ec-tdl-repeat-track,
+.ec-tdl-shuffle-on {
+    background-color: var(--ec-tdl-red-90);
+}
+
+.ec-tdl-repeat-context:hover,
+.ec-tdl-repeat-track:hover,
+.ec-tdl-shuffle-on:hover {
+    background-color: var(--ec-tdl-red-80);
+}
+
+.ec-tdl-repeat-1 {
+    font-size: 70%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-55%, -50%);
+}
+
+#ec-tdl-info-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 3em;
+    gap: 0.5em;
+}
+
+#ec-tdl-info-wrapper img {
+    height: 90%;
+    object-fit: contain;
+}
+
+#ec-tdl-album-expanded-wrapper img {
+    width: 100%;
+    object-fit: contain;
+}
+
+#ec-tdl-titles {
+    display: flex;
+    flex-direction: column;
+    padding: 0.2rem;
+    align-items: flex-start;
+    place-content: flex-start center;
+    overflow: hidden;
+}
+
+#ec-tdl-song-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ec-tdl-ellipoverflow {
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100%;
+    text-overflow: ellipsis;
+}
+
+.ec-tdl-artist[role="link"]:hover,
+#ec-tdl-album-title[role="link"]:hover,
+#ec-tdl-song-title[role="link"]:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#ec-tdl-album-image {
+    border-radius: 3px;
+    transition: filter 0.2s;
+}
+
+#ec-tdl-album-image:hover {
+    filter: brightness(1.2);
+    cursor: pointer;
+}
+
+#ec-tdl-progress-text {
+    margin: 0;
+}
+
+.ec-tdl-time-left {
+    left: 0;
+}
+
+.ec-tdl-time-right {
+    right: 0;
+}
